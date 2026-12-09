@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-172027-761B-AmiriArrazolaHiddenMatchingCloningBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every even dimension $n\\ge2$ and every channel $\\Psi$ above, the mean of the two marginal fidelities, averaged uniformly over all $2^n$ strings, satisfies\n\n$$\n\\overline F(\\Psi)=\\frac{1}{2^n}\\sum_{x\\in\\{0,1\\}^n}\\frac{\\langle\\phi_x|\\eta_x|\\phi_x\\rangle+\\langle\\phi_x|\\tau_x|\\phi_x\\rangle}{2}\\ \\le\\ \\frac12+\\frac1n.\n$$",
+          "title": "Amiri–Arrazola’s hidden-matching cloning fidelity conjecture (Eq. 21)",
+          "value": "The bound controls how faithfully a single hidden-matching state can be cloned into two outputs. It supplies the dimension-dependent fidelity estimate used to bound the verifiers’ mean error probabilities."
+        },
+        "zh": {
+          "statement": "对每个偶数维数 $n\\ge2$ 和每个上述信道 $\\Psi$，将两个边缘态的保真度取算术平均，再对全部 $2^n$ 个比特串等权平均，是否总有下列不等式？\n\n$$\n\\overline F(\\Psi)=\\frac{1}{2^n}\\sum_{x\\in\\{0,1\\}^n}\\frac{\\langle\\phi_x|\\eta_x|\\phi_x\\rangle+\\langle\\phi_x|\\tau_x|\\phi_x\\rangle}{2}\\ \\le\\ \\frac12+\\frac1n.\n$$",
+          "title": "Amiri–Arrazola 隐藏匹配态克隆保真度猜想（式 (21)）",
+          "value": "该上界限制了将一个隐藏匹配态克隆为两个输出时的平均保真度，并给出了论文推导两名验证者平均错误概率下界所用的维数估计。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ryan Amiri",
+          "Juan Miguel Arrazola"
+        ],
+        "locator": "arXiv:1610.06345v1, § II.A.2, Eq. (21) on p. 8 and the conjecture in the first paragraph of p. 9. Eq. (4) and Eq. (11) are on p. 7, with the CPTP condition stated at the top of p. 8. The positive even dimension comes from the hidden-matching ensemble on pp. 2–3.",
+        "path": "README.md",
+        "prior_credit": "Amiri and Arrazola state the arbitrary-dimension conjecture and report numerical verification through n = 14. The TrureTuring team proves the bound for every even n ≥ 2 and all CPTP maps in D5.S3.Quantum.QuantumChannels.AmiriArrazolaHiddenMatchingCloningBound.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "72aafc37d15e9281812a4ec298192220bff92ce3",
+        "sha256": "ba1f25a3b3d63f0e683c8f8cd85eee86a9cee7406fc0d659a6e9ea19ab5a241e"
+      },
+      "state": "preparing",
+      "target_digest": "17092e54044cf6a4e7972ec93f7c108fa6ca73dfc83a129542bac9a8a729d78a"
+    }
+  }
 }
