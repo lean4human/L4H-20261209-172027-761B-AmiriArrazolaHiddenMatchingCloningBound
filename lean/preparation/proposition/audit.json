@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint n = 2 is available in both formulations. The source normalization and reciprocal dimension are defined at that endpoint.",
+      "clause": "dimension",
+      "conclusion": "The frozen target applies the fidelity bound in each positive even dimension, which is equivalent to requiring 2 ≤ n and Even n over the natural numbers.",
+      "definitions": "Fin n indexes n basis vectors and each product index pairs a Y basis vector with a Z basis vector.",
+      "dependencies": "Mathlib supplies the natural-number predicate Even and finite index sets, with product indices for the tensor basis.",
+      "hypotheses": "Section I.A on pages 2–3 uses even n for the size of the matching and the state basis, with positive dimension required by the reciprocal square root.",
+      "nonvacuity": "At dimension 2 the index sets contain both basis vectors and all four binary strings. The channel can append a fixed pure state by an isometry.",
+      "quantifiers": "The outer quantifier ranges over natural dimensions and introduces the lower bound and evenness before the channel quantifier.",
+      "scope_and_credit": "Amiri and Arrazola use the positive even dimension in the matching ensemble on pages 2–3. The registered upper bound has this domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the two signs give squared norm 1 and every string of length 2 is in the ensemble.",
+      "clause": "input_ensemble",
+      "conclusion": "The vector has n coordinates of squared modulus 1/n, so its conjugate outer product is the normalized pure input used by the channel.",
+      "definitions": "In Eq. (4) each bit x_i produces the sign (−1) raised to its natural value. Lean multiplies this sign by the reciprocal square root of n and forms the outer product with the conjugate vector.",
+      "dependencies": "The target uses Real.sqrt, the complex power, Matrix.vecMulVec and CStarMatrix.ofMatrix to implement the state and its density operator.",
+      "hypotheses": "The standard complex basis is fixed and n is positive. The source labeling 1 through n and Lean labeling 0 through n−1 enumerate the same coordinates.",
+      "nonvacuity": "The all-zero string represents an input with all positive amplitudes. Bitwise complements also occur, with the same stated uniform weight.",
+      "quantifiers": "For each dimension the definition takes an arbitrary binary string. Subsequent summation runs over all functions Fin n → Fin 2.",
+      "scope_and_credit": "The input is the state of Eq. (4) and the uniform string ensemble from Section I.A. Both representatives of a global-sign pair are included as strings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension 2 the type describes a map from 2-by-2 matrices to 4-by-4 matrices, with total output trace equal to the input trace.",
+      "clause": "physical_channel",
+      "conclusion": "Once the trace equality is supplied the quantified map has exactly the physical channel conditions used for the fidelity objective.",
+      "definitions": "With the standard bases, the source operator spaces are matrices on Fin n and Fin n × Fin n. Mathlib’s CompletelyPositiveMap supplies complex linearity and complete positivity.",
+      "dependencies": "The formal channel class uses Mathlib’s CompletelyPositiveMap and Matrix.trace, each instantiated on the finite complex matrix carriers.",
+      "hypotheses": "The first paragraph of page 8 explicitly requires the map in Eq. (11) to be completely positive and trace preserving, and Eq. (11) identifies both output factors with the input dimension.",
+      "nonvacuity": "Appending a fixed normalized pure state gives a map between these algebras of the form V A V† with V an isometry, so the channel class is inhabited.",
+      "quantifiers": "For each allowed dimension the target quantifies over every typed completely positive map, with trace equality for every input operator.",
+      "scope_and_credit": "The channel requirement occurs across pages 7–8 of the preprint. The frozen target permits every linear channel satisfying those conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension 2 each partial-trace entry sums two diagonal positions in the discarded factor, and both marginals have dimension 2.",
+      "clause": "marginals",
+      "conclusion": "The first sum defines η_x on Y and the second defines τ_x on Z, agreeing with the reduced states written directly below Eq. (11).",
+      "definitions": "For output entries indexed as ((a,b),(c,d)), setting d=b and summing over b traces out Z. Setting c=a and summing over a traces out Y.",
+      "dependencies": "CStarMatrix.ofMatrix.symm exposes the channel output as an ordinary indexed matrix and each partial trace is a finite sum of its entries.",
+      "hypotheses": "The input to the channel is the pure density matrix and the product basis orders the two output factors as Y followed by Z.",
+      "nonvacuity": "For the channel appending a fixed pure state, the two sums yield the input state on Y and the appended state on Z.",
+      "quantifiers": "The channel output is formed for each binary string before taking the two finite sums over the discarded factor.",
+      "scope_and_credit": "These definitions implement the two source marginals below Eq. (11) in the order used by the two verifiers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension 2 the outer sum has four terms of weight one quarter and both marginal terms have inner weight one half.",
+      "clause": "mean_fidelity",
+      "conclusion": "The weights 1/2 and 1/2^n produce the same real objective as Eq. (11), with the real-part operation expressing the mathematical codomain.",
+      "definitions": "Multiplying each marginal by the signed vector and taking its inner product with the conjugate vector gives the corresponding bra–ket expectation.",
+      "dependencies": "The expression uses finite sums, matrix–vector multiplication, the complex inner product written with pointwise star, and Complex.re.",
+      "hypotheses": "Complete positivity and trace preservation give a density matrix from each pure input. Taking partial traces gives Hermitian density matrices, so both expectations are real.",
+      "nonvacuity": "The all-zero string and the isometric channel that appends a fixed pure state give defined expectation values in every permitted dimension.",
+      "quantifiers": "The outer finite sum enumerates all 2^n binary strings and the inner expression gives equal weight to the two marginal fidelities for each string.",
+      "scope_and_credit": "The averaged pure-state fidelity is the single-input two-output objective in Eq. (11). The normalized sum includes every input string in the ensemble.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint n = 2 is part of the conjecture and the bound there is 1. The formal quantifier includes even dimensions greater than the authors’ numerical cutoff.",
+      "clause": "upper_bound",
+      "conclusion": "The relation in Eq. (21) is ≤. Equivalently, the stated constant is an upper bound on the maximization in Eq. (11) since it bounds each feasible channel.",
+      "definitions": "The left side is the real uniform mean of both marginal fidelities and the right side is the real scalar one half plus the reciprocal of n.",
+      "dependencies": "The target obtains its left side from the audited meanFidelity definition and uses Mathlib’s real order and natural-to-real cast for the bound.",
+      "hypotheses": "This clause uses the positive even-dimensional ensemble and a completely positive trace-preserving linear map, as specified before the source inequality.",
+      "nonvacuity": "An isometric extension by a fixed pure state is a feasible channel at every admitted dimension, so the universal claim bounds a nonempty family.",
+      "quantifiers": "The proposition universally quantifies the dimension and the channel subject to exactly the dimension and physicality conditions already audited.",
+      "scope_and_credit": "Amiri and Arrazola state the conjecture on pages 8–9 of the 2016 preprint and report numerical verification through dimension 14. TrureTuring proves the quantified bound in its fixed result declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d6f24b4b8a600ab6711690f91ebf44dc1fd9a36d1405731610d677e95e2ab196",
+  "repository": "lean4human/L4H-20261209-172027-761B-AmiriArrazolaHiddenMatchingCloningBound",
+  "reviewer_operation": "site-review-1Bj6fhV5AVoAQ-V7PZ6h3wAAbuPmcJ2QImdVmY3b15I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and definitions disclose each part of the full bound. Pages 2–3 fix the positive even-dimensional uniform bit-string ensemble, Eq. (4) specifies its signed pure state, Eq. (11) defines both marginals and both levels of averaging, page 8 imposes complete positivity and trace preservation, and Eq. (21) with the opening paragraph on page 9 sets the inequality and removes the finite numerical cutoff in the conjecture. The six clauses anchor all these components to exact frozen README and Lean substrings.",
+  "source_digest": "ba1f25a3b3d63f0e683c8f8cd85eee86a9cee7406fc0d659a6e9ea19ab5a241e",
+  "target_id": "proposition"
+}

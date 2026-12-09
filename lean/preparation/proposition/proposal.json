@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be even and let $X,Y,Z$ be copies of $\\mathbb C^n$ with their standard bases.",
+      "id": "dimension",
+      "lean_fragment": "  ∀ (n : ℕ), 2 ≤ n → Even n →\n    ∀ (Ψ : CompletelyPositiveMap (CStarMatrix (Fin n) (Fin n) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $x\\in\\{0,1\\}^n$ set $|\\phi_x\\rangle=n^{-1/2}\\sum_{i=1}^n(-1)^{x_i}|i\\rangle$ and $\\rho_x=|\\phi_x\\rangle\\langle\\phi_x|$.",
+      "id": "input_ensemble",
+      "lean_fragment": "noncomputable def AmiriArrazolaHiddenMatching.phi (n : ℕ) (x : Fin n → Fin 2) : Fin n → ℂ :=\n  fun i => (Real.sqrt (n : ℝ) : ℂ)⁻¹ * (-1 : ℂ) ^ (x i).val\n\n/-- The pure input density matrix of the state in Eq. (4). -/\nnoncomputable def AmiriArrazolaHiddenMatching.rho (n : ℕ) (x : Fin n → Fin 2) :\n    CStarMatrix (Fin n) (Fin n) ℂ :=\n  CStarMatrix.ofMatrix (Matrix.vecMulVec (AmiriArrazolaHiddenMatching.phi n x)\n    (star (AmiriArrazolaHiddenMatching.phi n x)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Psi:\\mathcal L(X)\\to\\mathcal L(Y\\otimes Z)$ be any completely positive trace-preserving linear map.",
+      "id": "physical_channel",
+      "lean_fragment": "    ∀ (Ψ : CompletelyPositiveMap (CStarMatrix (Fin n) (Fin n) ℂ)\n        (CStarMatrix (Fin n × Fin n) (Fin n × Fin n) ℂ)),\n      (∀ ρ : CStarMatrix (Fin n) (Fin n) ℂ, Matrix.trace (Ψ ρ) = Matrix.trace ρ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\eta_x=\\operatorname{Tr}_Z\\Psi(\\rho_x)$ and $\\tau_x=\\operatorname{Tr}_Y\\Psi(\\rho_x)$.",
+      "id": "marginals",
+      "lean_fragment": "    let output := CStarMatrix.ofMatrix.symm (Ψ (AmiriArrazolaHiddenMatching.rho n x))\n    let η : Matrix (Fin n) (Fin n) ℂ := fun a c => ∑ b, output (a, b) (c, b)\n    let τ : Matrix (Fin n) (Fin n) ℂ := fun b d => ∑ a, output (a, b) (a, d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\overline F(\\Psi)=\\frac{1}{2^n}\\sum_{x\\in\\{0,1\\}^n}\\frac{\\langle\\phi_x|\\eta_x|\\phi_x\\rangle+\\langle\\phi_x|\\tau_x|\\phi_x\\rangle}{2}",
+      "id": "mean_fidelity",
+      "lean_fragment": "  (1 / (2 : ℝ) ^ n) * ∑ x : (Fin n → Fin 2),\n    let φ := AmiriArrazolaHiddenMatching.phi n x\n    let output := CStarMatrix.ofMatrix.symm (Ψ (AmiriArrazolaHiddenMatching.rho n x))\n    let η : Matrix (Fin n) (Fin n) ℂ := fun a c => ∑ b, output (a, b) (c, b)\n    let τ : Matrix (Fin n) (Fin n) ℂ := fun b d => ∑ a, output (a, b) (a, d)\n    (((star φ ⬝ᵥ (η *ᵥ φ)).re + (star φ ⬝ᵥ (τ *ᵥ φ)).re) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every even dimension $n\\ge2$ and every channel $\\Psi$ above, the mean of the two marginal fidelities, averaged uniformly over all $2^n$ strings, satisfies\n\n$$\n\\overline F(\\Psi)=\\frac{1}{2^n}\\sum_{x\\in\\{0,1\\}^n}\\frac{\\langle\\phi_x|\\eta_x|\\phi_x\\rangle+\\langle\\phi_x|\\tau_x|\\phi_x\\rangle}{2}\\ \\le\\ \\frac12+\\frac1n.\n$$",
+      "id": "upper_bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n → Even n →\n    ∀ (Ψ : CompletelyPositiveMap (CStarMatrix (Fin n) (Fin n) ℂ)\n        (CStarMatrix (Fin n × Fin n) (Fin n × Fin n) ℂ)),\n      (∀ ρ : CStarMatrix (Fin n) (Fin n) ℂ, Matrix.trace (Ψ ρ) = Matrix.trace ρ) →\n      AmiriArrazolaHiddenMatching.meanFidelity n Ψ ≤ (1 : ℝ) / 2 + 1 / (n : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-72aafc37d15e9281812a4ec298192220bff92ce3",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement quantifies over all positive even dimensions and all completely positive trace-preserving maps. It makes the signed input ensemble, both partial traces, the two averaging weights and the fidelity inequality explicit.",
+      "credit": "Ryan Amiri and Juan Miguel Arrazola conjectured Eq. (21) for arbitrary dimensions in their hidden-matching setting and reported numerical verification through dimension 14. TrureTuring later formalized the positive even-dimensional bound at the pinned revision.",
+      "motivation": "The mean fidelity of two reduced outputs measures how well a channel can reproduce one secret hidden-matching state. The bound supplies the fidelity estimate used in the paper to lower-bound the sum of the two verifiers’ mean error probabilities.",
+      "statement": "Is it true that for every even dimension $n\\ge2$ and every channel $\\Psi$ above, the mean of the two marginal fidelities, averaged uniformly over all $2^n$ strings, satisfies\n\n$$\n\\overline F(\\Psi)=\\frac{1}{2^n}\\sum_{x\\in\\{0,1\\}^n}\\frac{\\langle\\phi_x|\\eta_x|\\phi_x\\rangle+\\langle\\phi_x|\\tau_x|\\phi_x\\rangle}{2}\\ \\le\\ \\frac12+\\frac1n.\n$$",
+      "title": "Amiri–Arrazola’s hidden-matching cloning fidelity conjecture (Eq. 21)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标量化所有正偶数维及所有完全正保迹映射，并明确给出符号输入系综、两个偏迹、两级平均的权重和保真度不等式。",
+      "credit": "Ryan Amiri 和 Juan Miguel Arrazola 在隐藏匹配的维数范围内提出式 (21) 的全称猜想，并报告截至维数 14 的数值验证。TrureTuring 在固定提交中形式证明了正偶数维的上界。",
+      "motivation": "两个输出约化态的平均保真度衡量同一个保密隐藏匹配态可被复制到何种程度。该不等式给出论文推导两名验证者平均错误概率之和的下界所需的保真度估计。",
+      "statement": "对每个偶数维数 $n\\ge2$ 和每个上述信道 $\\Psi$，将两个边缘态的保真度取算术平均，再对全部 $2^n$ 个比特串等权平均，是否总有下列不等式？\n\n$$\n\\overline F(\\Psi)=\\frac{1}{2^n}\\sum_{x\\in\\{0,1\\}^n}\\frac{\\langle\\phi_x|\\eta_x|\\phi_x\\rangle+\\langle\\phi_x|\\tau_x|\\phi_x\\rangle}{2}\\ \\le\\ \\frac12+\\frac1n.\n$$",
+      "title": "Amiri–Arrazola 隐藏匹配态克隆保真度猜想（式 (21)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-172027-761B-AmiriArrazolaHiddenMatchingCloningBound",
+  "review_scope": {
+    "boundary_cases": "Dimension 2 is included and yields an upper bound of 1. The positivity requirement ensures that the reciprocal dimension and state normalization in the source are defined.",
+    "correspondence": {
+      "conclusion": "The quantified target bounds the real mean fidelity above by one half plus the reciprocal of the dimension for every positive even dimension and every physical channel.",
+      "correspondence": "Lean relabels the n standard basis vectors by Fin n, encodes bits by Fin 2, and identifies the tensor product basis with Fin n × Fin n. The two expectation values are real because the reduced states are Hermitian.",
+      "definitions": "Equation (4) defines the signed unit vector, whose conjugate outer product supplies the input density matrix. The two diagonal block sums trace out Z and Y respectively. The real expectations are averaged over both output factors and every binary string.",
+      "hypotheses": "Section I.A supplies positive even n and uniform n-bit inputs. Equation (11) uses isomorphic input and output factors, and page 8 requires the channel to be completely positive and trace preserving. Lean quantifies trace preservation over the entire input algebra.",
+      "reviewer": "site-review-1Bj6fhV5AVoAQ-V7PZ6h3wAAbuPmcJ2QImdVmY3b15I",
+      "scope": "The source question concerns the single-input two-marginal upper bound. The original 2016 preprint reports numerical verification through dimension 14. The pinned TrureTuring theorem establishes the full positive even-dimensional inequality.",
+      "source_statement": "Section II.A.2 of arXiv:1610.06345v1 defines the fidelity in Eq. (11) on page 7, states the bound in Eq. (21) on page 8, and conjectures that it holds throughout the dimension range in the first paragraph on page 9."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib for completely positive linear maps, finite complex matrices, traces and finite sums. Its definitions write out both partial traces, so its statement can be read independently of the proof library.",
+    "domains": "The dimension is a natural number with 2 ≤ n and Even n. Inputs are Fin n → Fin 2 and the complex operator algebras have row and column indices Fin n and Fin n × Fin n, respectively.",
+    "nonvacuity": "Every admitted n has binary strings and admits the channel A ↦ A ⊗ |0⟩⟨0|, implemented by the isometry taking an input vector to its tensor product with a fixed unit vector. It is completely positive and trace preserving.",
+    "preparer": "site-publication-72aafc37d15e9281812a4ec298192220bff92ce3",
+    "reviewer": "site-review-1Bj6fhV5AVoAQ-V7PZ6h3wAAbuPmcJ2QImdVmY3b15I",
+    "source_sha256": "ba1f25a3b3d63f0e683c8f8cd85eee86a9cee7406fc0d659a6e9ea19ab5a241e",
+    "target_digest": "17092e54044cf6a4e7972ec93f7c108fa6ca73dfc83a129542bac9a8a729d78a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ryan Amiri",
+      "Juan Miguel Arrazola"
+    ],
+    "locator": "arXiv:1610.06345v1, § II.A.2, Eq. (21) on p. 8 and the conjecture in the first paragraph of p. 9. Eq. (4) and Eq. (11) are on p. 7, with the CPTP condition stated at the top of p. 8. The positive even dimension comes from the hidden-matching ensemble on pp. 2–3.",
+    "path": "README.md",
+    "prior_credit": "Amiri and Arrazola state the arbitrary-dimension conjecture and report numerical verification through n = 14. The TrureTuring team proves the bound for every even n ≥ 2 and all CPTP maps in D5.S3.Quantum.QuantumChannels.AmiriArrazolaHiddenMatchingCloningBound.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "72aafc37d15e9281812a4ec298192220bff92ce3",
+    "sha256": "ba1f25a3b3d63f0e683c8f8cd85eee86a9cee7406fc0d659a6e9ea19ab5a241e"
+  },
+  "source_digest": "ba1f25a3b3d63f0e683c8f8cd85eee86a9cee7406fc0d659a6e9ea19ab5a241e",
+  "sources": {
+    "README.md": {
+      "sha256": "ba1f25a3b3d63f0e683c8f8cd85eee86a9cee7406fc0d659a6e9ea19ab5a241e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators CStarAlgebra ComplexOrder MatrixOrder\n\n/-- The computational-basis coordinates of the hidden-matching state in Eq. (4). -/\nnoncomputable def AmiriArrazolaHiddenMatching.phi (n : ℕ) (x : Fin n → Fin 2) : Fin n → ℂ :=\n  fun i => (Real.sqrt (n : ℝ) : ℂ)⁻¹ * (-1 : ℂ) ^ (x i).val\n\n/-- The pure input density matrix of the state in Eq. (4). -/\nnoncomputable def AmiriArrazolaHiddenMatching.rho (n : ℕ) (x : Fin n → Fin 2) :\n    CStarMatrix (Fin n) (Fin n) ℂ :=\n  CStarMatrix.ofMatrix (Matrix.vecMulVec (AmiriArrazolaHiddenMatching.phi n x)\n    (star (AmiriArrazolaHiddenMatching.phi n x)))\n\n/-- Eq. (11) for a map with output factors ordered Y, Z. The two coordinate sums\nare the partial traces over Z and Y, respectively. -/\nnoncomputable def AmiriArrazolaHiddenMatching.meanFidelity (n : ℕ)\n    (Ψ : CompletelyPositiveMap (CStarMatrix (Fin n) (Fin n) ℂ)\n      (CStarMatrix (Fin n × Fin n) (Fin n × Fin n) ℂ)) : ℝ :=\n  (1 / (2 : ℝ) ^ n) * ∑ x : (Fin n → Fin 2),\n    let φ := AmiriArrazolaHiddenMatching.phi n x\n    let output := CStarMatrix.ofMatrix.symm (Ψ (AmiriArrazolaHiddenMatching.rho n x))\n    let η : Matrix (Fin n) (Fin n) ℂ := fun a c => ∑ b, output (a, b) (c, b)\n    let τ : Matrix (Fin n) (Fin n) ℂ := fun b d => ∑ a, output (a, b) (a, d)\n    (((star φ ⬝ᵥ (η *ᵥ φ)).re + (star φ ⬝ᵥ (τ *ᵥ φ)).re) / 2)\n\n/-- Amiri–Arrazola Eq. (21) for every physical channel and every positive even dimension. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n → Even n →\n    ∀ (Ψ : CompletelyPositiveMap (CStarMatrix (Fin n) (Fin n) ℂ)\n        (CStarMatrix (Fin n × Fin n) (Fin n × Fin n) ℂ)),\n      (∀ ρ : CStarMatrix (Fin n) (Fin n) ℂ, Matrix.trace (Ψ ρ) = Matrix.trace ρ) →\n      AmiriArrazolaHiddenMatching.meanFidelity n Ψ ≤ (1 : ℝ) / 2 + 1 / (n : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "17092e54044cf6a4e7972ec93f7c108fa6ca73dfc83a129542bac9a8a729d78a"
+  },
+  "target_id": "proposition"
+}
