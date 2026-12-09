@@ -24,6 +24,30 @@
           "value": "该上界限制了将一个隐藏匹配态克隆为两个输出时的平均保真度，并给出了论文推导两名验证者平均错误概率下界所用的维数估计。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension 2 is included and yields an upper bound of 1. The positivity requirement ensures that the reciprocal dimension and state normalization in the source are defined.",
+        "correspondence": {
+          "conclusion": "The quantified target bounds the real mean fidelity above by one half plus the reciprocal of the dimension for every positive even dimension and every physical channel.",
+          "correspondence": "Lean relabels the n standard basis vectors by Fin n, encodes bits by Fin 2, and identifies the tensor product basis with Fin n × Fin n. The two expectation values are real because the reduced states are Hermitian.",
+          "definitions": "Equation (4) defines the signed unit vector, whose conjugate outer product supplies the input density matrix. The two diagonal block sums trace out Z and Y respectively. The real expectations are averaged over both output factors and every binary string.",
+          "hypotheses": "Section I.A supplies positive even n and uniform n-bit inputs. Equation (11) uses isomorphic input and output factors, and page 8 requires the channel to be completely positive and trace preserving. Lean quantifies trace preservation over the entire input algebra.",
+          "reviewer": "site-review-1Bj6fhV5AVoAQ-V7PZ6h3wAAbuPmcJ2QImdVmY3b15I",
+          "scope": "The source question concerns the single-input two-marginal upper bound. The original 2016 preprint reports numerical verification through dimension 14. The pinned TrureTuring theorem establishes the full positive even-dimensional inequality.",
+          "source_statement": "Section II.A.2 of arXiv:1610.06345v1 defines the fidelity in Eq. (11) on page 7, states the bound in Eq. (21) on page 8, and conjectures that it holds throughout the dimension range in the first paragraph on page 9."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib for completely positive linear maps, finite complex matrices, traces and finite sums. Its definitions write out both partial traces, so its statement can be read independently of the proof library.",
+        "domains": "The dimension is a natural number with 2 ≤ n and Even n. Inputs are Fin n → Fin 2 and the complex operator algebras have row and column indices Fin n and Fin n × Fin n, respectively.",
+        "evidence": {
+          "audit_sha256": "278ac1830f3f131bdac8adf7bc1157cfe27d94bdf12a5ee5f77d270df21e7cdc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d6f24b4b8a600ab6711690f91ebf44dc1fd9a36d1405731610d677e95e2ab196"
+        },
+        "nonvacuity": "Every admitted n has binary strings and admits the channel A ↦ A ⊗ |0⟩⟨0|, implemented by the isometry taking an input vector to its tensor product with a fixed unit vector. It is completely positive and trace preserving.",
+        "preparer": "site-publication-72aafc37d15e9281812a4ec298192220bff92ce3",
+        "reviewer": "site-review-1Bj6fhV5AVoAQ-V7PZ6h3wAAbuPmcJ2QImdVmY3b15I",
+        "source_sha256": "ba1f25a3b3d63f0e683c8f8cd85eee86a9cee7406fc0d659a6e9ea19ab5a241e",
+        "target_digest": "17092e54044cf6a4e7972ec93f7c108fa6ca73dfc83a129542bac9a8a729d78a"
+      },
       "source": {
         "authors": [
           "Ryan Amiri",
@@ -35,7 +59,7 @@
         "revision": "72aafc37d15e9281812a4ec298192220bff92ce3",
         "sha256": "ba1f25a3b3d63f0e683c8f8cd85eee86a9cee7406fc0d659a6e9ea19ab5a241e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "17092e54044cf6a4e7972ec93f7c108fa6ca73dfc83a129542bac9a8a729d78a"
     }
   }
